@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 Alerte Sécurité - Phishing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --red-alert: #D32F2F;
+            --red-dark: #B71C1C;
+            --orange-warning: #FF6F00;
+            --yellow-light: #FFF9C4;
+            --yellow-medium: #FFF59D;
+            --bg-gradient-start: #FFEBEE;
+            --bg-gradient-end: #FCE4EC;
+            --text-dark: #212121;
+            --text-medium: #424242;
+            --text-light: #616161;
+            --success-green: #2E7D32;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(to bottom, #ffffff 0%, #fafafa 100%);
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(211, 47, 47, 0.3);
+            padding: 45px;
+            border: 3px solid var(--red-alert);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--red-alert),
+                var(--red-alert) 20px,
+                var(--yellow-medium) 20px,
+                var(--yellow-medium) 40px
+            );
+            animation: slideStripe 1s linear infinite;
+        }
+
+        @keyframes slideStripe {
+            0% { background-position: 0 0; }
+            100% { background-position: 40px 0; }
+        }
+        
+        .alert-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #FFCDD2 0%, #EF9A9A 100%);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(211, 47, 47, 0.2);
+            border: 2px solid var(--red-alert);
+        }
+        
+        .alert-icon {
+            color: var(--red-dark);
+            font-size: 5rem;
+            margin-right: 30px;
+            animation: shake 0.6s cubic-bezier(.36,.07,.19,.97) infinite, pulse 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(183, 28, 28, 0.4));
+        }
+
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-2px, 0, 0) rotate(-2deg); }
+            20%, 80% { transform: translate3d(2px, 0, 0) rotate(2deg); }
+            30%, 50%, 70% { transform: translate3d(-4px, 0, 0) rotate(-3deg); }
+            40%, 60% { transform: translate3d(4px, 0, 0) rotate(3deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        h1 {
+            color: var(--red-dark);
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 3px 3px 6px rgba(183, 28, 28, 0.2);
+            line-height: 1.2;
+        }
+        
+        h2 {
+            color: var(--red-alert);
+            font-size: 1.5rem;
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '⚠️';
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: var(--orange-warning);
+            font-size: 1.3rem;
+            margin: 20px 0 15px;
+        }
+        
+        .warning-examples {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            border: 3px solid var(--orange-warning);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(255, 111, 0, 0.15);
+        }
+
+        .example-box {
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            border-left: 6px solid;
+        }
+
+        .example-box.danger {
+            background: #FFCDD2;
+            border-color: var(--red-alert);
+            color: var(--red-dark);
+        }
+
+        .example-box.safe {
+            background: #C8E6C9;
+            border-color: var(--success-green);
+            color: var(--success-green);
+        }
+
+        .tip {
+            margin-top: 15px;
+            padding: 12px 15px;
+            background: #FFF9C4;
+            border-left: 4px solid #F9A825;
+            border-radius: 6px;
+            font-style: italic;
+        }
+        
+        p {
+            margin-bottom: 18px;
+            color: var(--text-medium);
+            font-size: 1.05rem;
+        }
+
+        .intro-warning {
+            background: linear-gradient(135deg, var(--yellow-light) 0%, var(--yellow-medium) 100%);
+            border-left: 6px solid var(--orange-warning);
+            padding: 20px 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.15);
+        }
+
+        .intro-warning p {
+            margin: 0;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+        
+        .steps {
+            background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+            border: 3px solid var(--success-green);
+            padding: 25px 35px;
+            margin: 30px 0;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.15);
+            position: relative;
+        }
+
+        .steps::before {
+            content: '✓';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--success-green);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+
+        .steps h2 {
+            color: var(--success-green);
+            margin-top: 10px;
+        }
+
+        .steps h2::before {
+            content: '🛡️';
+        }
+        
+        ol {
+            padding-left: 25px;
+            margin: 20px 0;
+        }
+        
+        li {
+            margin-bottom: 15px;
+            color: var(--text-dark);
+            padding-left: 10px;
+            font-size: 1.05rem;
+        }
+
+        li strong {
+            color: var(--success-green);
+            font-size: 1.1rem;
+        }
+        
+        .action-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin: 35px 0;
+            border: 3px solid var(--orange-warning);
+            box-shadow: 0 8px 25px rgba(255, 111, 0, 0.2);
+        }
+        
+        .action-box h2 {
+            margin-top: 0;
+            color: var(--orange-warning);
+        }
+
+        .action-box h2::before {
+            content: '🎯';
+        }
+        
+        .action-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .action-box ul li {
+            padding-left: 35px;
+            position: relative;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .action-box ul li::before {
+            content: '►';
+            position: absolute;
+            left: 10px;
+            color: var(--orange-warning);
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--red-alert) 0%, var(--red-dark) 100%);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.15rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 0 var(--red-dark), 0 8px 20px rgba(211, 47, 47, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, var(--red-dark) 0%, #8B0000 100%);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 0 #8B0000, 0 12px 25px rgba(211, 47, 47, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--red-dark), 0 4px 10px rgba(211, 47, 47, 0.4);
+        }
+
+        .footer-note {
+            font-size: 0.95em;
+            color: var(--text-light);
+            margin-top: 35px;
+            padding-top: 25px;
+            border-top: 2px dashed #BDBDBD;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .security-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--success-green);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            .alert-icon {
+                font-size: 3rem;
+                margin-right: 15px;
+            }
+
+            .alert-header {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .alert-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="alert-header">
+            <i class="fas fa-exclamation-triangle alert-icon"></i>
+            <div>
+                <h1>⚠️ Alerte Sécurité Critique</h1>
+                <div class="security-badge">
+                    <i class="fas fa-shield-alt"></i>
+                    Tentative de phishing détectée
+                </div>
+            </div>
+        </div>
+        
+        <div class="intro-warning">
+            <p><strong>🔴 VOUS AVEZ ÉTÉ VICTIME DE PHISHING !</strong> Cette technique frauduleuse est utilisée par des cybercriminels pour voler vos informations personnelles (identifiants, mots de passe, données bancaires) en se faisant passer pour une entité de confiance.</p>
+        </div>
+        
+        <h2>Comment reconnaître un phishing ?</h2>
+        <p>Les attaques de phishing peuvent prendre plusieurs formes : emails, SMS, appels téléphoniques ou faux sites web. Elles contiennent souvent un sentiment d'urgence ("Votre compte sera bloqué") ou des offres trop alléchantes.</p>
+        
+        <div class="warning-examples">
+            <h3>⚠️ Exemples de pièges courants :</h3>
+            <div class="example-box danger">
+                <strong>❌ FAUX :</strong> orangebf.com, 0range.bf, orange-burkina.com
+            </div>
+            <div class="example-box safe">
+                <strong>✅ OFFICIEL :</strong> orange.bf
+            </div>
+            <p class="tip"><strong>Astuce :</strong> Les fraudeurs remplacent souvent des lettres par des chiffres (0 au lieu de O), ajoutent des mots ou changent l'extension (.com au lieu de .bf).</p>
+        </div>
+        
+        <div class="steps">
+            <h2>Étapes à suivre avant de cliquer sur un lien sensible :</h2>
+            <ol>
+                <li><strong>Vérifiez l'URL complète</strong> - Elle doit commencer par "https://" et correspondre EXACTEMENT au site officiel. Attention aux fautes d'orthographe subtiles (orange.bf ≠ orangebf.com).</li>
+                <li><strong>Recherchez le cadenas de sécurité</strong> - Dans la barre d'adresse, il indique que la connexion est chiffrée. Mais attention : même un faux site peut avoir un cadenas !</li>
+                <li><strong>Méfiez-vous des messages urgents</strong> - "Votre compte sera bloqué dans 24h", "Vous avez gagné un prix", "Cliquez maintenant" sont des signaux d'alerte.</li>
+                <li><strong>Vérifiez l'expéditeur</strong> - Un email d'Orange ne viendra jamais de Gmail, Yahoo ou Hotmail. Vérifiez l'adresse complète de l'expéditeur.</li>
+                <li><strong>Ne communiquez jamais vos informations sensibles</strong> sur un site dont vous n'êtes pas absolument sûr de l'authenticité.</li>
+                <li><strong>Tapez l'adresse manuellement</strong> - Plutôt que de cliquer sur un lien, tapez vous-même l'adresse officielle dans votre navigateur.</li>
+                <li><strong>En cas de doute</strong>, contactez directement l'organisme officiel en utilisant les coordonnées que vous connaissez déjà (pas celles fournies dans le message suspect).</li>
+            </ol>
+        </div>
+        
+        <div class="action-box">
+            <h2>Que faire maintenant ?</h2>
+            <p><strong>Si vous avez cliqué sur un lien suspect ou saisi des informations personnelles :</strong></p>
+            <ul>
+                <li>Changez immédiatement votre mot de passe sur le site concerné</li>
+                <li>Activez la double authentification si disponible</li>
+                <li>Signalez la tentative de phishing à l'organisme concerné</li>
+                <li>Surveillez vos comptes bancaires et vos emails pour toute activité suspecte</li>
+                <li>Si vous avez utilisé le même mot de passe ailleurs, changez-le également</li>
+            </ul>
+            <button class="btn" onclick="alert('📧 Merci ! Votre signalement sera traité par notre équipe de sécurité dans les plus brefs délais.')">
+                <i class="fas fa-flag"></i> Signaler cette tentative
+            </button>
+        </div>
+        
+        <p class="footer-note">
+            🔒 Pour plus d'informations sur la protection contre le phishing, consultez le site officiel de la cybersécurité de votre pays.
+        </p>
+    </div>
+</body>
+</html>
